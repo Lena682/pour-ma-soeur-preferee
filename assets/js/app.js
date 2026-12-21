@@ -389,7 +389,7 @@
   /* ---------- Barrière mot de passe ---------- */
   var GATE_KEY = "anniv-" + CONFIG.birthday + "unlocked";
   function gateInit() {
-    if (!CONFIG.password) return; // pas de mot de passe → pas de barrière
+    if (!CONFIG.password) { gateHide(); return; } // pas de mot de passe → on enlève la barrière
     var unlocked = false;
     try { unlocked = localStorage.getItem(GATE_KEY) === "1"; } catch (e) {}
     if (unlocked) { gateHide(); return; }
