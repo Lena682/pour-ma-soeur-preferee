@@ -86,10 +86,10 @@
   /* ---------- En-tête ---------- */
   $("#sisterName").textContent = CONFIG.sisterName;
   $("#subtitle").textContent = CONFIG.age
-    ? "Une case à ouvrir chaque jour, jusqu'à ses " + CONFIG.age + " ans ✨"
+    ? "Une case à ouvrir chaque jour, jusqu'à tes " + CONFIG.age + " ans ✨"
     : "Une case à ouvrir chaque jour, jusqu'au " +
       fmt(birthday, { day: "numeric", month: "long" }) + ".";
-  $("#signature").textContent = "Fait avec amour pour toi — " + CONFIG.yourName;
+  $("#signature").textContent = "Pour toi 💗 — " + CONFIG.yourName;
 
   /* ---------- Compte à rebours ---------- */
   function renderCountdown() {

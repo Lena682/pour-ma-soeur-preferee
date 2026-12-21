@@ -6,7 +6,7 @@ const CONFIG = {
   sisterName: "Lulu",          // ← son surnom (affiché en grand)
   fullName:   "Lucie",         // ← son prénom (optionnel, pour la suite)
   age:        18,              // ← l'âge qu'elle fête (mets null pour un texte générique)
-  yourName:   "Ta sœur",       // ← signature des messages (ou ton prénom)
+  yourName:   "Ta sœur, je t'aime",  // ← signature des messages
   birthday:   "2027-01-20",    // ← son anniversaire (format AAAA-MM-JJ)
   startDate:  "2026-12-21",    // ← 1er jour où une case peut s'ouvrir
   photoFolder:"photos",        // ← dossier qui contient les photos
