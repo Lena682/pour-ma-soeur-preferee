@@ -223,7 +223,9 @@
   }
 
   /* ---------- Fenêtre (modal) ---------- */
+  var currentModalBox = null;
   function openModal(box) {
+    currentModalBox = box;
     var dateLong = fmt(box.date, { day: "numeric", month: "long", year: "numeric" });
     $("#modalDate").textContent = box.isBirthday
       ? "🎂 " + dateLong + " — " +
@@ -242,13 +244,55 @@
     img.onload = function () { wrap.innerHTML = ""; wrap.appendChild(img); };
     img.src = photoFor(box);
 
+    /* Jour J : message caché dans une enveloppe qui apparaît au clic */
+    envReset(box);
+    if (box.isBirthday) {
+      var msg = $("#modalMessage");
+      msg.textContent = "💌 Clique sur l'image ou sur ce message…";
+      msg.classList.add("is-teaser");
+      $("#modalSign").textContent = "";
+    }
+
     var modal = $("#modal");
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("no-scroll");
     $(".modal__close", modal).focus();
   }
+
+  /* ---------- Enveloppe du jour J ---------- */
+  function envReset(box) {
+    $("#envLayer").classList.remove("is-shown", "is-opening");
+    $("#modalMessage").classList.remove("is-teaser");
+    $("#modalMessage").textContent = messageFor(box);
+    $("#modalSign").textContent = "— " + CONFIG.yourName;
+  }
+  // Clic sur l'image ou le message « teaser » → l'enveloppe apparaît
+  function envShow() {
+    var box = currentModalBox;
+    if (!box || !box.isBirthday) return;
+    if ($("#modalMessage").classList.contains("is-teaser")) {
+      $("#envLayer").classList.add("is-shown");
+    }
+  }
+  // Clic sur l'enveloppe → elle s'ouvre, puis le vrai message apparaît
+  function envOpen() {
+    var layer = $("#envLayer");
+    if (!layer.classList.contains("is-shown") || layer.classList.contains("is-opening")) return;
+    layer.classList.add("is-opening");
+    setTimeout(function () {
+      envReset(currentModalBox);
+      layer.classList.remove("is-shown", "is-opening");
+      if (!reduceMotion) {
+        confetti(window.innerWidth / 2, window.innerHeight / 2);
+        setTimeout(function () { confetti(window.innerWidth * 0.3, window.innerHeight * 0.4); }, 350);
+        setTimeout(function () { confetti(window.innerWidth * 0.7, window.innerHeight * 0.4); }, 700);
+      }
+    }, 1900);
+  }
   function closeModal() {
+    $("#envLayer").classList.remove("is-shown", "is-opening");
+    if (currentModalBox) envReset(currentModalBox);
     var modal = $("#modal");
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
@@ -283,6 +327,16 @@
   });
 
   $("#modal").addEventListener("click", function (e) {
+    // Jour J : clic sur l'image ou le message teaser → l'enveloppe apparaît
+    if (e.target.closest("#modalPhoto") || e.target.closest("#modalMessage")) {
+      envShow();
+      return;
+    }
+    // Clic sur l'enveloppe → elle s'ouvre
+    if (e.target.closest("#envelope")) {
+      envOpen();
+      return;
+    }
     if (e.target.hasAttribute("data-close")) closeModal();
   });
   document.addEventListener("keydown", function (e) {

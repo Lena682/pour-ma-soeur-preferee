@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=7" />
+  <link rel="stylesheet" href="assets/css/style.css?v=8" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎀</text></svg>" />
 </head>
 <body>
@@ -70,6 +70,17 @@
     <div class="modal__backdrop" data-close></div>
     <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalDate">
       <button class="modal__close" data-close aria-label="Fermer">✕</button>
+      <!-- Enveloppe du jour J : elle apparaît et s'ouvre au clic -->
+      <div class="envlayer" id="envLayer" aria-hidden="true">
+        <div class="envelope" id="envelope">
+          <div class="envelope__back"></div>
+          <div class="envelope__letter"><span>💌 Pour Lulu 💌</span></div>
+          <div class="envelope__front"></div>
+          <div class="envelope__flap"></div>
+          <div class="envelope__seal">💗</div>
+        </div>
+        <p class="envlayer__hint">Clique sur l'enveloppe 💌</p>
+      </div>
       <div class="modal__photo" id="modalPhoto"></div>
       <div class="modal__body">
         <p class="modal__date" id="modalDate"></p>
@@ -81,7 +92,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/config.js?v=7"></script>
-  <script src="assets/js/app.js?v=7"></script>
+  <script src="assets/js/config.js?v=8"></script>
+  <script src="assets/js/app.js?v=8"></script>
 </body>
 </html>
