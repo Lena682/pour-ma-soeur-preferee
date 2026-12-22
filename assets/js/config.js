@@ -31,7 +31,7 @@ const MESSAGES = {
   "2026-12-31": "T'es trop trop mignnone sur cette photo 🥰📸",
   "2027-01-01": "Alalala les Dos Santos… qu'est-ce qu'on est beaux 💖",
   "2027-01-02": "Ma petite astronaute 🚀💫",
-  "2027-01-04": "Le Portugal nous manque un peu… 🇵🇹🌊",
+  "2027-01-04": "Le Portugal nous manque un peu… 🌊",
   "2027-01-05": "Déjà petite, t'étais chiante (je rigole mdrr) 😇🤭",
   "2027-01-08": "Tu fais trop la belle… mais bon, on t'excuse parce que t'es belle 😜❤️",
   "2027-01-09": "Qu'est-ce qu'il ne faut pas faire pour être belle 💅🙃",
