@@ -25,7 +25,7 @@ const MESSAGES = {
   "2026-12-27": "C'est Zoomarine sur nous ou quoi ? 😆🏖️",
   "2026-12-28": "Toujours le petit lutin qui s'inscruste 🧚😏",
   "2026-12-29": "On est trop des jumelles 😉👯‍♀️",
-  "2026-12-30": "Ii Lulu la saoulé 😅🍹",
+  "2026-12-30": "Ii Lulu saoulée 🥴🍷",
   "2026-12-31": "T'es trop trop mignnone sur cette photo 🥰📸",
   "2027-01-01": "Alalala les Dos Santos… qu'est-ce qu'on est beaux 💖",
   "2027-01-02": "Ma petite astronaute 🚀💫",
