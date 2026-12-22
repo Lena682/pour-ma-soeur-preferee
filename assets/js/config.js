@@ -20,7 +20,14 @@ const CONFIG = {
    (On remplira ce soir avec les vrais messages.)
    ----------------------------------------------------------------------- */
 const MESSAGES = {
-  // "2026-12-21": "Coucou Lulu…",
+  "2026-12-23": "Bientôt le permis… tu grandis trop vite, ma sœur 💗🥹",
+  "2026-12-26": "Trop studieuse ma Lulu ! N'oublie pas : tu es la meilleure ❤️✨",
+  "2026-12-29": "On est trop des jumelles 😉👯‍♀️",
+  "2027-01-01": "Alalala les Dos Santos… qu'est-ce qu'on est beaux 💖",
+  "2027-01-04": "Le Portugal nous manque un peu… 🇵🇹🌊",
+  "2027-01-08": "Tu fais trop la belle… mais bon, on t'excuse parce que t'es belle 😜❤️",
+  "2027-01-12": "iii au restaurant ça mange bien 😋🍽️",
+  "2027-01-16": "Avec Tiago, on peut jamais oublier d'où on vient 😂",
 };
 
 /* -----------------------------------------------------------------------
