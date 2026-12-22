@@ -23,9 +23,10 @@ cœurs qui flottent et cartes en 3D. Pensé pour être ouvert **depuis un télé
 
 ## 🔐 Mot de passe (site privé)
 Le site affiche un écran verrouillé 🔐 : seule la personne qui connaît le mot de passe entre.
-- Le mot de passe se règle dans **`assets/js/config.js`** → `password` (ici : `Lulu2027`).
+- Le mot de passe n'est **jamais stocké en clair** : `assets/js/config.js` ne contient que son **empreinte SHA-256** (`passwordHash`). Impossible à lire en inspectant le code public.
 - Sur le téléphone de Lulu, elle ne le saisit **qu'une seule fois** (mémorisé).
-- Pour désactiver la barrière : mets `password: ""`.
+- Pour changer le mot de passe : calculer la nouvelle empreinte SHA-256 et la mettre dans `passwordHash`.
+- Pour désactiver la barrière : mets `passwordHash: ""`.
 - Astuce test : `?reset` efface aussi le mot de passe mémorisé.
 
 ## ✍️ Ajouter les messages

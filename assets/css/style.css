@@ -130,6 +130,12 @@ body.no-scroll { overflow: hidden; }
 .divider b { font-size: 0.9rem; }
 
 .hero__subtitle { color: var(--muted); font-size: 1.05rem; font-weight: 300; max-width: 34ch; margin: 10px auto 0; }
+.hero__love {
+  font-family: var(--script); font-weight: 400;
+  font-size: clamp(1.7rem, 6.5vw, 2.3rem);
+  color: var(--pink-soft); margin-top: 10px;
+  text-shadow: 0 0 20px var(--pink-glow);
+}
 .hero__hint { margin-top: 20px; color: var(--silver-mid); font-size: 0.88rem; letter-spacing: 0.04em; }
 
 /* ---------- Compte à rebours ---------- */

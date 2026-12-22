@@ -10,7 +10,9 @@ const CONFIG = {
   birthday:   "2027-01-20",    // ← son anniversaire (format AAAA-MM-JJ)
   startDate:  "2026-12-21",    // ← 1er jour où une case peut s'ouvrir
   photoFolder:"photos",        // ← dossier qui contient les photos
-  password: "Lulu2027",        // ← mot de passe du site (laisse "" pour le désactiver)
+  // 🔐 Le mot de passe n'est JAMAIS écrit ici : seulement son empreinte SHA-256.
+  // On ne peut donc pas le lire en inspectant le code du site public.
+  passwordHash: "7ef32be424c529c36a1041a5ef855ae87f4def27bb61b815b3b4e84dd98bde19", // ← empreinte du mot de passe (laisse "" pour désactiver)
 };
 
 /* -----------------------------------------------------------------------

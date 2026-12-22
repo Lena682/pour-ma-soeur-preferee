@@ -90,6 +90,7 @@
     : "Une case à ouvrir chaque jour, jusqu'au " +
       fmt(birthday, { day: "numeric", month: "long" }) + ".";
   $("#signature").textContent = "Pour toi 💗 — " + CONFIG.yourName;
+  $("#loveLine").textContent = CONFIG.yourName + " 💗";
 
   /* ---------- Compte à rebours ---------- */
   function renderCountdown() {
@@ -386,10 +387,18 @@
     })();
   }
 
-  /* ---------- Barrière mot de passe ---------- */
+  /* ---------- Barrière mot de passe (empreinte SHA-256, jamais en clair) ---------- */
   var GATE_KEY = "anniv-" + CONFIG.birthday + "unlocked";
+  function sha256Hex(str) {
+    var data = new TextEncoder().encode(str);
+    return crypto.subtle.digest("SHA-256", data).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    });
+  }
   function gateInit() {
-    if (!CONFIG.password) { gateHide(); return; } // pas de mot de passe → on enlève la barrière
+    if (!CONFIG.passwordHash) { gateHide(); return; } // pas de mot de passe → on enlève la barrière
     var unlocked = false;
     try { unlocked = localStorage.getItem(GATE_KEY) === "1"; } catch (e) {}
     if (unlocked) { gateHide(); return; }
@@ -399,16 +408,18 @@
     var error = $("#gateError");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if ((input.value || "").trim() === CONFIG.password) {
-        try { localStorage.setItem(GATE_KEY, "1"); } catch (e2) {}
-        gateHide();
-        toast("Bienvenue Lulu 💗");
-      } else {
-        error.classList.remove("is-show");
-        void error.offsetWidth;
-        error.classList.add("is-show");
-        input.select();
-      }
+      sha256Hex((input.value || "").trim()).then(function (hex) {
+        if (hex === CONFIG.passwordHash) {
+          try { localStorage.setItem(GATE_KEY, "1"); } catch (e2) {}
+          gateHide();
+          toast("Bienvenue Lulu 💗");
+        } else {
+          error.classList.remove("is-show");
+          void error.offsetWidth;
+          error.classList.add("is-show");
+          input.select();
+        }
+      });
     });
   }
   function gateHide() {
