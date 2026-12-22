@@ -264,6 +264,48 @@
   }
 
   /* ---------- Enveloppe du jour J ---------- */
+  /* Boîte à musique : « Joyeux anniversaire » en version music-box (sans fichier) */
+  var musicCtx = null;
+  var NOTE_FREQ = { G4: 392.0, A4: 440.0, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
+  var MELODY = [
+    ["G4", 0.75], ["G4", 0.25], ["A4", 1], ["G4", 1], ["C5", 1], ["B4", 2],
+    ["G4", 0.75], ["G4", 0.25], ["A4", 1], ["G4", 1], ["D5", 1], ["C5", 2],
+    ["G4", 0.75], ["G4", 0.25], ["G5", 1], ["E5", 1], ["C5", 1], ["B4", 1], ["A4", 1],
+    ["F5", 0.75], ["F5", 0.25], ["E5", 1], ["C5", 1], ["D5", 1], ["C5", 2],
+  ];
+  var BEAT = 0.42; /* secondes par temps */
+
+  function musicNote(freq, t, dur) {
+    var osc = musicCtx.createOscillator();
+    var g = musicCtx.createGain();
+    osc.type = "triangle"; /* timbre doux, genre carillon */
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.22, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur * 1.6);
+    osc.connect(g);
+    g.connect(musicCtx.destination);
+    osc.start(t);
+    osc.stop(t + dur * 1.7);
+  }
+  function playMusicBox() {
+    try {
+      if (!musicCtx) musicCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (musicCtx.state === "suspended") musicCtx.resume();
+      var t = musicCtx.currentTime + 0.08;
+      MELODY.forEach(function (n) {
+        musicNote(NOTE_FREQ[n[0]], t, n[1] * BEAT);
+        t += n[1] * BEAT;
+      });
+    } catch (e) { /* si le téléphone refuse le son, le site marche quand même */ }
+  }
+  function stopMusicBox() {
+    if (musicCtx) {
+      try { musicCtx.close(); } catch (e) {}
+      musicCtx = null;
+    }
+  }
+
   function envReset(box) {
     $("#envLayer").classList.remove("is-shown", "is-opening");
     $("#modalMessage").classList.remove("is-teaser");
@@ -283,6 +325,7 @@
     var layer = $("#envLayer");
     if (!layer.classList.contains("is-shown") || layer.classList.contains("is-opening")) return;
     layer.classList.add("is-opening");
+    playMusicBox(); /* la mélodie part avec l'ouverture du rabat */
     setTimeout(function () {
       envReset(currentModalBox);
       layer.classList.remove("is-shown", "is-opening");
@@ -294,6 +337,7 @@
     }, 1900);
   }
   function closeModal() {
+    stopMusicBox();
     $("#envLayer").classList.remove("is-shown", "is-opening");
     if (currentModalBox) envReset(currentModalBox);
     var modal = $("#modal");
