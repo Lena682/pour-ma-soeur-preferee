@@ -7,6 +7,9 @@
   var $ = function (sel, el) { return (el || document).querySelector(sel); };
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Mode test : ?all ouvre toutes les cases (pour vérifier le rendu avant le jour J) */
+  var TEST_ALL = /[?&]all\b/.test(window.location.search);
+
   /* ---------- Utilitaires ---------- */
   function parseDate(str) {
     var p = str.split("-");
@@ -139,7 +142,7 @@
     var today = startOfDay(new Date());
     var html = boxes
       .map(function (box) {
-        var isLocked = box.date > today;
+        var isLocked = !TEST_ALL && box.date > today;
         var isOpened = opened.has(box.key);
         var state = isLocked ? "is-locked" : isOpened ? "is-opened" : "is-ready";
         var icon = box.isBirthday ? "🎂" : isLocked ? "🔒" : isOpened ? "💌" : "🎁";
@@ -307,7 +310,7 @@
     if (!box) return;
     var today = startOfDay(new Date());
 
-    if (box.date > today) {
+    if (!TEST_ALL && box.date > today) {
       cell.classList.remove("shake");
       void cell.offsetWidth;
       cell.classList.add("shake");
