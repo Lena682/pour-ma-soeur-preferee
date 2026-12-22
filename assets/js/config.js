@@ -39,7 +39,7 @@ const MESSAGES = {
   "2027-01-13": "Le bébéb a sa maman 👶💕",
   "2027-01-16": "Avec Tiago, on peut jamais oublier d'où on vient 😂",
   "2027-01-17": "Vous prenez grave la confiance 😎🤪",
-  "2027-01-19": "Mes 18 ans… 🎈🥳",
+  "2027-01-19": "Et demain… c'est toi qui auras 18 ans 🎈🥳",
   "2027-01-20": "Joyeux anniversaire ma préférée de l'univers 💗 Tu as 18 ans… je n'arrive pas à le croire, c'est un rêve. Tu grandis trop vite, ma sœur. Sache que tu es la meilleure — mais surtout la meilleure sœur qui existe — et je serai toujours là pour toi. Je t'aime à la folie, et au-delà. 🎂",
 };
 
