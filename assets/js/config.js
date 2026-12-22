@@ -21,13 +21,25 @@ const CONFIG = {
    ----------------------------------------------------------------------- */
 const MESSAGES = {
   "2026-12-23": "Bientôt le permis… tu grandis trop vite, ma sœur 💗🥹",
+  "2026-12-24": "La reine de Paris 👑🗼",
+  "2026-12-25": "Ma petite bergère 🐑🌷",
   "2026-12-26": "Trop studieuse ma Lulu ! N'oublie pas : tu es la meilleure ❤️✨",
+  "2026-12-27": "C'est Zoomarine sur nous ou quoi ? 😆🏖️",
+  "2026-12-28": "Toujours le petit lutin qui s'inscruste 🧚😏",
   "2026-12-29": "On est trop des jumelles 😉👯‍♀️",
+  "2026-12-30": "Ii Lulu la saoulé 😅🍹",
+  "2026-12-31": "T'es trop trop mignnone sur cette photo 🥰📸",
   "2027-01-01": "Alalala les Dos Santos… qu'est-ce qu'on est beaux 💖",
+  "2027-01-02": "Ma petite astronaute 🚀💫",
   "2027-01-04": "Le Portugal nous manque un peu… 🇵🇹🌊",
+  "2027-01-05": "Déjà petite, t'étais chiante (je rigole mdrr) 😇🤭",
   "2027-01-08": "Tu fais trop la belle… mais bon, on t'excuse parce que t'es belle 😜❤️",
+  "2027-01-09": "Qu'est-ce qu'il ne faut pas faire pour être belle 💅🙃",
   "2027-01-12": "iii au restaurant ça mange bien 😋🍽️",
+  "2027-01-13": "Le bébéb a sa maman 👶💕",
   "2027-01-16": "Avec Tiago, on peut jamais oublier d'où on vient 😂",
+  "2027-01-17": "Vous prenez grave la confiance 🎢🤪",
+  "2027-01-19": "Mes 18 ans… 🎈🥳",
   "2027-01-20": "Joyeux anniversaire ma préférée de l'univers 💗 Tu as 18 ans… je n'arrive pas à le croire, c'est un rêve. Tu grandis trop vite, ma sœur. Sache que tu es la meilleure — mais surtout la meilleure sœur qui existe — et je serai toujours là pour toi. Je t'aime à la folie, et au-delà. 🎂",
 };
 
