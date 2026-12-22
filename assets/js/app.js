@@ -488,6 +488,25 @@
     })();
   }
 
+  /* ---------- Jour J : des gâteaux qui montent en fond ---------- */
+  var CAKE_GLYPHS = ["🎂", "🍰", "🧁"];
+  function cakeFloater() {
+    if (reduceMotion) return;
+    var f = document.createElement("span");
+    f.className = "floater";
+    f.textContent = CAKE_GLYPHS[Math.floor(Math.random() * CAKE_GLYPHS.length)];
+    f.style.left = rand(2, 94) + "%";
+    f.style.fontSize = rand(22, 40) + "px";
+    f.style.animationDuration = rand(8, 14) + "s";
+    $("#floaters").appendChild(f);
+    setTimeout(function () { f.remove(); }, 16000);
+  }
+  function scheduleCakes() {
+    (function loop() {
+      setTimeout(function () { cakeFloater(); loop(); }, rand(700, 1800));
+    })();
+  }
+
   /* ---------- Barrière mot de passe (empreinte SHA-256, jamais en clair) ---------- */
   var GATE_KEY = "anniv-" + CONFIG.birthday + "unlocked";
   function sha256Hex(str) {
@@ -542,8 +561,10 @@
 
   if (startOfDay(new Date()) >= birthday) {
     document.body.classList.add("is-birthday");
+    scheduleCakes(); /* le 20 janvier : la pluie de gâteaux */
     setTimeout(function () { confetti(window.innerWidth / 2, window.innerHeight / 3); }, 600);
     setTimeout(function () { confetti(window.innerWidth * 0.25, window.innerHeight / 2); }, 1100);
     setTimeout(function () { confetti(window.innerWidth * 0.75, window.innerHeight / 2); }, 1600);
   }
+  if (TEST_ALL) scheduleCakes(); /* en mode test, on prévisualle déjà le jour J */
 })();
