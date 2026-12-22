@@ -8,7 +8,7 @@ const CONFIG = {
   age:        18,              // ← l'âge qu'elle fête (mets null pour un texte générique)
   yourName:   "Ta sœur, je t'aime",  // ← signature des messages
   birthday:   "2027-01-20",    // ← son anniversaire (format AAAA-MM-JJ)
-  startDate:  "2026-12-21",    // ← 1er jour où une case peut s'ouvrir
+  startDate:  "2026-12-25",    // ← 1er jour où une case peut s'ouvrir
   photoFolder:"photos",        // ← dossier qui contient les photos
   // 🔐 Le mot de passe n'est JAMAIS écrit ici : seulement son empreinte SHA-256.
   // On ne peut donc pas le lire en inspectant le code du site public.
@@ -20,8 +20,6 @@ const CONFIG = {
    (On remplira ce soir avec les vrais messages.)
    ----------------------------------------------------------------------- */
 const MESSAGES = {
-  "2026-12-23": "Bientôt le permis… tu grandis trop vite, ma sœur 💗🥹",
-  "2026-12-24": "La reine de Paris 👑🗼",
   "2026-12-25": "Ma petite bergère 🐑🌷",
   "2026-12-26": "Trop studieuse ma Lulu ! N'oublie pas : tu es la meilleure ❤️✨",
   "2026-12-27": "C'est Zoomarine sur nous ou quoi ? 😆🏖️",
@@ -31,8 +29,10 @@ const MESSAGES = {
   "2026-12-31": "T'es trop trop mignnone sur cette photo 🥰📸",
   "2027-01-01": "Alalala les Dos Santos… qu'est-ce qu'on est beaux 💖",
   "2027-01-02": "Ma petite astronaute 🚀💫",
+  "2027-01-03": "Bientôt le permis… tu grandis trop vite, ma sœur 💗🥹",
   "2027-01-04": "Le Portugal nous manque un peu… 🌊",
   "2027-01-05": "Déjà petite, t'étais chiante (je rigole mdrr) 😇🤭",
+  "2027-01-06": "La reine de Paris 👑🗼",
   "2027-01-08": "Tu fais trop la belle… mais bon, on t'excuse parce que t'es belle 😜❤️",
   "2027-01-09": "Qu'est-ce qu'il ne faut pas faire pour être belle 💅🙃",
   "2027-01-12": "iii au restaurant ça mange bien 😋🍽️",

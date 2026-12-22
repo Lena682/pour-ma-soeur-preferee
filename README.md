@@ -34,7 +34,7 @@ Ouvre **`assets/js/config.js`** :
 
 ```js
 const MESSAGES = {
-  "2026-12-21": "Coucou Lulu, premier jour du calendrier…",
+  "2026-12-25": "Coucou Lulu, premier jour du calendrier…",
   "2026-12-22": "…",
 };
 ```
