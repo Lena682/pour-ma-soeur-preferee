@@ -143,11 +143,11 @@ body.no-scroll { overflow: hidden; }
   flex-wrap: wrap; gap: clamp(10px, 3vw, 40px);
   max-width: 860px; margin: 0 auto;
 }
-.hero__intro { flex: 1 1 240px; min-width: 0; }
+.hero__intro { flex: 1 1 150px; min-width: 0; }
 .hero__photo {
   position: relative; isolation: isolate;
   flex: 0 0 auto;
-  width: clamp(130px, 34vw, 250px);
+  width: clamp(112px, 30vw, 250px);
 }
 .hero__photo::before {
   content: ""; position: absolute; inset: 10% 2%;
