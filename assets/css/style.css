@@ -136,6 +136,26 @@ body.no-scroll { overflow: hidden; }
   color: var(--pink-soft); margin-top: 10px;
   text-shadow: 0 0 20px var(--pink-glow);
 }
+
+/* Photo de Lulu (détourée) qui flotte sous le titre */
+.hero__photo {
+  position: relative; isolation: isolate;
+  width: clamp(170px, 46vw, 240px); margin: 24px auto 6px;
+}
+.hero__photo::before {
+  content: ""; position: absolute; inset: 10% 2%;
+  background: radial-gradient(closest-side, rgba(255, 126, 176, 0.38), rgba(255, 126, 176, 0.12) 62%, transparent);
+  filter: blur(16px); z-index: -1;
+}
+.hero__photo img {
+  display: block; width: 100%; height: auto;
+  filter: drop-shadow(0 14px 28px rgba(2, 6, 20, 0.55)) drop-shadow(0 0 24px rgba(255, 126, 176, 0.28));
+  animation: photo-float 4.5s ease-in-out infinite;
+}
+@keyframes photo-float {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-9px) rotate(1.5deg); }
+}
 .hero__hint { margin-top: 20px; color: var(--silver-mid); font-size: 0.88rem; letter-spacing: 0.04em; }
 
 /* ---------- Compte à rebours ---------- */
